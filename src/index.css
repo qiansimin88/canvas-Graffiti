@@ -258,6 +258,89 @@ body {
   color: #fff;
 }
 
+/* ============ Undo/Redo ============ */
+.undo-redo-row {
+  display: flex;
+  gap: 6px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-light);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.action-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.action-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ============ Shape Buttons ============ */
+.shape-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.shape-btn {
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  background: var(--panel-light);
+  color: var(--text-dim);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shape-btn:hover {
+  border-color: var(--accent);
+}
+
+.shape-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.shape-icon {
+  font-size: 16px;
+}
+
+/* ============ Select Dropdown ============ */
+.select-dropdown {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-light);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-dropdown:hover {
+  border-color: var(--accent);
+}
+
+.select-dropdown option {
+  background: var(--panel);
+  color: var(--text);
+}
+
 /* ============ Canvas ============ */
 
 .canvas-wrapper {
