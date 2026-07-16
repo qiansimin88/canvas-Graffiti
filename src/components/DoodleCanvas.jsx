@@ -43,11 +43,24 @@ export default function DoodleCanvas({ strength, brushSize, brushColor, showRawT
     if (!ctx || !pts || pts.length === 0) return
     ctx.strokeStyle = color; ctx.lineWidth = size; ctx.fillStyle = color
     if (pts.length === 1) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, size / 2, 0, Math.PI * 2); ctx.fill(); return }
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y)
-    for (let i = 1; i < pts.length - 1; i++) {
-      ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2)
+    if (pts.length === 2) { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke(); return }
+
+    // Catmull-Rom 转 三次贝塞尔曲线 (比二次贝塞尔更平滑)
+    ctx.beginPath()
+    ctx.moveTo(pts[0].x, pts[0].y)
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i]
+      const p1 = pts[i]
+      const p2 = pts[i + 1]
+      const p3 = pts[i + 2] || pts[i + 1]
+      // Catmull-Rom -> Cubic Bezier 控制点
+      const cp1x = p1.x + (p2.x - p0.x) / 6
+      const cp1y = p1.y + (p2.y - p0.y) / 6
+      const cp2x = p2.x - (p3.x - p1.x) / 6
+      const cp2y = p2.y - (p3.y - p1.y) / 6
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y)
     }
-    ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y); ctx.stroke()
+    ctx.stroke()
   }, [])
 
   const clearLive = useCallback(() => {
