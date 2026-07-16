@@ -17,9 +17,11 @@ export class StrokeStabilizer {
 
   setStrength(strength) {
     this.strength = Math.max(0, Math.min(1, strength))
-    this.alpha = this.strength * 0.8
+    // alpha 适配: 手机 240Hz 用 0.8, web 60Hz 用 0.5 保持相同延迟
+    // 这样正常速度画折线不受影响, 只有快速画才被平滑
+    this.alpha = this.strength * 0.5
     this.beta = 1 - this.alpha
-    this.windowSize = Math.max(2, Math.round(Math.pow(this.strength, 2) * 8) + 2)
+    this.windowSize = Math.max(2, Math.round(Math.pow(this.strength, 2) * 5) + 2)
   }
 
   reset() {
